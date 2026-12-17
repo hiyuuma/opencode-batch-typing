@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>クラウド用語タイピング</title>
+<style>
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-hover: #f7f9fb;
+  --border: #dce2e8;
+  --text: #17202a;
+  --muted: #5b6775;
+  --done: #7f8a96;
+  --accent: #1f5fbf;
+  --accent-hover: #184c99;
+  --accent-soft: #e9f0fb;
+  --accent-strong: #163f80;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --track: #e4e9ee;
+  --shadow: 0 1px 2px rgba(23, 32, 42, 0.05);
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  line-height: 1.75;
+  font-feature-settings: "palt" 1;
+  -webkit-text-size-adjust: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+.app {
+  width: min(720px, calc(100% - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.screen {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.lead {
+  margin-top: 16px;
+  color: var(--muted);
+  max-width: 36em;
+}
+
+.start-meta {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+#start-btn {
+  margin-top: 32px;
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn.secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn.secondary:hover {
+  background: var(--surface-hover);
+}
+
+.btn.ghost {
+  min-height: 40px;
+  padding: 4px 16px;
+  border-color: var(--border);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn.ghost:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.timer {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.timer-label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.timer-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-unit {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.track {
+  margin-top: 12px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.track-fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 0.1s linear;
+}
+
+.is-urgent .timer-value {
+  color: var(--danger);
+}
+
+.is-urgent .track-fill {
+  background: var(--danger);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stat {
+  padding: 0 16px;
+  min-width: 0;
+}
+
+.stat:first-child {
+  padding-left: 0;
+}
+
+.stat:last-child {
+  padding-right: 0;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--border);
+}
+
+.stat dt {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.stat dd {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.term-panel {
+  position: relative;
+  padding-top: 24px;
+}
+
+.term-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.term-memo {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 72px;
+  margin-top: 20px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.char {
+  display: inline-block;
+  padding: 2px 1px;
+  border-bottom: 2px solid transparent;
+  border-radius: 4px;
+  color: var(--text);
+  white-space: pre;
+  transition: color 0.1s ease-out, background-color 0.1s ease-out;
+}
+
+.char.space {
+  width: 0.7em;
+}
+
+.char.done {
+  color: var(--done);
+}
+
+.char.current {
+  background: var(--accent-soft);
+  border-bottom-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.char.current.miss {
+  background: var(--danger-soft);
+  border-bottom-color: var(--danger);
+  color: var(--danger);
+}
+
+.hint {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.type-input {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.rank {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.rank-label {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rank-letter {
+  color: var(--accent);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.rank-desc {
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 560px) {
+  .app {
+    width: calc(100% - 24px);
+    padding: 16px 0;
+  }
+
+  .screen {
+    padding: 24px 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+
+  .stat {
+    padding: 0 12px;
+  }
+
+  .stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stat:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .target {
+    min-height: 64px;
+    margin-top: 16px;
+    font-size: clamp(22px, 7.5vw, 30px);
+  }
+
+  .rank {
+    gap: 20px;
+  }
+
+  .rank-letter {
+    font-size: 56px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions .btn {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <section id="start-screen" class="screen" aria-labelledby="title">
+    <h1 id="title">クラウド用語タイピング</h1>
+    <p class="lead">AWS・Azure・GCPのクラウド用語を、英語またはローマ字で入力します。制限時間は60秒です。</p>
+    <p class="start-meta">全<span id="term-count">50</span>語 / 60秒</p>
+    <button type="button" id="start-btn" class="btn primary">開始</button>
+  </section>
+
+  <section id="game-screen" class="screen" hidden aria-label="タイピング">
+    <div class="timer-row">
+      <div class="timer">
+        <span class="timer-label">残り時間</span>
+        <span class="timer-value"><span id="time-value">60</span><span class="timer-unit">秒</span></span>
+      </div>
+      <button type="button" id="restart-btn" class="btn ghost">リスタート</button>
+    </div>
+    <div class="track" aria-hidden="true"><div id="time-bar" class="track-fill"></div></div>
+    <dl class="stats">
+      <div class="stat">
+        <dt>正解数</dt>
+        <dd><span id="correct-value">0</span>語</dd>
+      </div>
+      <div class="stat">
+        <dt>正確率</dt>
+        <dd><span id="accuracy-value">100</span>%</dd>
+      </div>
+      <div class="stat">
+        <dt>WPM</dt>
+        <dd id="wpm-value">0</dd>
+      </div>
+      <div class="stat">
+        <dt>スコア</dt>
+        <dd id="score-value">0</dd>
+      </div>
+    </dl>
+    <div class="term-panel" id="term-panel">
+      <p id="term-meta" class="term-meta"></p>
+      <p id="term-memo" class="term-memo"></p>
+      <div id="target" class="target" aria-live="polite"></div>
+      <p class="hint">大文字・小文字は区別しません。入力すると次の用語へ進みます。</p>
+      <input id="type-input" class="type-input" type="text" inputmode="text" lang="en"
+        autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+        aria-label="タイピング入力">
+    </div>
+  </section>
+
+  <section id="result-screen" class="screen" hidden aria-labelledby="result-title">
+    <h2 id="result-title">結果</h2>
+    <div class="rank">
+      <div>
+        <div class="rank-label">ランク</div>
+        <div id="rank-letter" class="rank-letter">S</div>
+      </div>
+      <p id="rank-desc" class="rank-desc"></p>
+    </div>
+    <dl class="stats">
+      <div class="stat">
+        <dt>正解数</dt>
+        <dd><span id="result-correct">0</span>語</dd>
+      </div>
+      <div class="stat">
+        <dt>正確率</dt>
+        <dd><span id="result-accuracy">0</span>%</dd>
+      </div>
+      <div class="stat">
+        <dt>WPM</dt>
+        <dd id="result-wpm">0</dd>
+      </div>
+      <div class="stat">
+        <dt>スコア</dt>
+        <dd id="result-score">0</dd>
+      </div>
+    </dl>
+    <div class="actions">
+      <button type="button" id="retry-btn" class="btn primary">もう一度プレイ</button>
+      <button type="button" id="home-btn" class="btn secondary">タイトルへ</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var GAME_SECONDS = 60;
+
+  var TERMS = [
+    // AWS
+    { text: 'Amazon EC2', provider: 'AWS', category: 'コンピューティング', memo: 'クラウド上の仮想サーバー。インスタンス単位で起動・停止できる。' },
+    { text: 'AWS Lambda', provider: 'AWS', category: 'サーバーレス', memo: 'サーバーを管理せずコードを実行できる関数実行サービス。' },
+    { text: 'Amazon S3', provider: 'AWS', category: 'ストレージ', memo: '高い耐久性を持つオブジェクトストレージ。' },
+    { text: 'Amazon VPC', provider: 'AWS', category: 'ネットワーク', memo: 'AWS内に専用の仮想ネットワークを構築するサービス。' },
+    { text: 'Amazon RDS', provider: 'AWS', category: 'データベース', memo: 'MySQLやPostgreSQLなどをマネージド運用するリレーショナルDB。' },
+    { text: 'Amazon CloudFront', provider: 'AWS', category: 'ネットワーク', memo: '世界中のエッジ拠点から配信するCDNサービス。' },
+    { text: 'AWS IAM', provider: 'AWS', category: 'セキュリティ', memo: 'ユーザーやロールの認証・権限を管理するサービス。' },
+    { text: 'Amazon Route 53', provider: 'AWS', category: 'ネットワーク', memo: 'ドメイン名の登録とDNSルーティングを提供するサービス。' },
+    { text: 'Amazon SQS', provider: 'AWS', category: '統合', memo: 'アプリケーション間を非同期に連携するメッセージキュー。' },
+    { text: 'AWS CloudFormation', provider: 'AWS', category: '管理', memo: 'インフラ構成をテンプレートとしてコード管理するサービス。' },
+    { text: 'Amazon ECS', provider: 'AWS', category: 'コンテナ', memo: 'Dockerコンテナをクラスタ上で実行・管理するサービス。' },
+    { text: 'Amazon DynamoDB', provider: 'AWS', category: 'データベース', memo: '低レイテンシのフルマネージドNoSQLデータベース。' },
+    { text: 'Amazon CloudWatch', provider: 'AWS', category: '管理', memo: 'メトリクス・ログ・アラームで運用を監視するサービス。' },
+    { text: 'AWS Step Functions', provider: 'AWS', category: '統合', memo: '複数の処理をワークフローとして連携させるサービス。' },
+
+    // Azure
+    { text: 'Azure Virtual Machines', provider: 'Azure', category: 'コンピューティング', memo: 'Azure上の仮想マシン。用途に応じてサイズを選択できる。' },
+    { text: 'Azure Functions', provider: 'Azure', category: 'サーバーレス', memo: 'イベント駆動でコードを実行するサーバーレスサービス。' },
+    { text: 'Azure Blob Storage', provider: 'Azure', category: 'ストレージ', memo: '大量の非構造化データを保存するオブジェクトストレージ。' },
+    { text: 'Azure Virtual Network', provider: 'Azure', category: 'ネットワーク', memo: 'Azureリソースを接続する仮想ネットワーク。' },
+    { text: 'Azure Kubernetes Service', provider: 'Azure', category: 'コンテナ', memo: 'Kubernetesクラスタをマネージド提供するサービス。' },
+    { text: 'Azure SQL Database', provider: 'Azure', category: 'データベース', memo: 'SQL Server互換のマネージドリレーショナルDB。' },
+    { text: 'Microsoft Entra ID', provider: 'Azure', category: 'セキュリティ', memo: 'IDとアクセスを管理するクラウド認証サービス。' },
+    { text: 'Azure DevOps', provider: 'Azure', category: '開発', memo: '計画・開発・テスト・リリースを支援する開発プラットフォーム。' },
+    { text: 'Azure Monitor', provider: 'Azure', category: '管理', memo: 'アプリとリソースのログ・メトリクスを監視するサービス。' },
+    { text: 'Azure Cosmos DB', provider: 'Azure', category: 'データベース', memo: '複数地域に分散できるマルチモデルNoSQLデータベース。' },
+    { text: 'Azure Event Hubs', provider: 'Azure', category: '統合', memo: '大量のイベントストリームを取り込むデータサービス。' },
+    { text: 'Azure Load Balancer', provider: 'Azure', category: 'ネットワーク', memo: 'トラフィックを複数の仮想マシンに分散するL4ロードバランサ。' },
+    { text: 'Azure Key Vault', provider: 'Azure', category: 'セキュリティ', memo: 'シークレットや証明書、暗号鍵を安全に管理するサービス。' },
+    { text: 'Azure App Service', provider: 'Azure', category: 'コンピューティング', memo: 'WebアプリやAPIをホスティングするマネージドサービス。' },
+
+    // GCP
+    { text: 'Google Compute Engine', provider: 'GCP', category: 'コンピューティング', memo: 'Google Cloudの仮想マシン実行サービス。' },
+    { text: 'Google Cloud Functions', provider: 'GCP', category: 'サーバーレス', memo: 'イベントに応じてコードを実行するサーバーレスサービス。' },
+    { text: 'Cloud Storage', provider: 'GCP', category: 'ストレージ', memo: 'Google Cloudのオブジェクトストレージ。' },
+    { text: 'Google Kubernetes Engine', provider: 'GCP', category: 'コンテナ', memo: 'Kubernetesをマネージド運用するコンテナサービス。' },
+    { text: 'Cloud SQL', provider: 'GCP', category: 'データベース', memo: 'MySQLやPostgreSQLのマネージドデータベース。' },
+    { text: 'Cloud Pub/Sub', provider: 'GCP', category: '統合', memo: '非同期メッセージングを行うPub/Subサービス。' },
+    { text: 'Cloud Spanner', provider: 'GCP', category: 'データベース', memo: '全世界規模で分散できるリレーショナルデータベース。' },
+    { text: 'Google Cloud IAM', provider: 'GCP', category: 'セキュリティ', memo: '誰がどのリソースにアクセスできるかを管理する仕組み。' },
+    { text: 'Cloud Monitoring', provider: 'GCP', category: '管理', memo: 'Google Cloudリソースの指標とログを監視するサービス。' },
+    { text: 'Cloud CDN', provider: 'GCP', category: 'ネットワーク', memo: 'Googleのエッジネットワークを使ったコンテンツ配信サービス。' },
+    { text: 'Cloud Run', provider: 'GCP', category: 'コンテナ', memo: 'コンテナイメージをサーバーレスで実行するサービス。' },
+    { text: 'BigQuery', provider: 'GCP', category: 'データ分析', memo: '大規模データをSQLで分析するデータウェアハウス。' },
+    { text: 'Google Cloud Armor', provider: 'GCP', category: 'セキュリティ', memo: 'WebアプリをDDoS攻撃や不正アクセスから守るサービス。' },
+    { text: 'Cloud Bigtable', provider: 'GCP', category: 'データベース', memo: '高スループットのワイドカラムNoSQLデータベース。' },
+
+    // 共通（英語・ローマ字）
+    { text: 'Kubernetes', provider: '共通', category: 'コンテナ', memo: 'コンテナのデプロイやスケーリングを自動化する基盤。' },
+    { text: 'Virtual Machine', provider: '共通', category: 'コンピューティング', memo: 'OSとアプリを載せて動かすクラウド上の仮想サーバー。' },
+    { text: 'kasoumashin', provider: '共通', category: '基礎用語', memo: '仮想マシン。クラウド上で動く仮想サーバー。' },
+    { text: 'kasounettowaku', provider: '共通', category: '基礎用語', memo: '仮想ネットワーク。リソース間の通信を制御する隔離されたネットワーク。' },
+    { text: 'fukabunsan', provider: '共通', category: '基礎用語', memo: '負荷分散。複数のサーバーへ通信を振り分けて負荷を下げる仕組み。' },
+    { text: 'kayouseizoon', provider: '共通', category: '基礎用語', memo: '可用性ゾーン。同じリージョン内で独立した物理的なデータセンター群。' },
+    { text: 'sekyuritiguruupu', provider: '共通', category: '基礎用語', memo: 'セキュリティグループ。通信を許可・拒否する仮想ファイアウォール。' },
+    { text: 'jidousukeeringu', provider: '共通', category: '基礎用語', memo: '自動スケーリング。負荷に応じて台数を自動で増減させる仕組み。' }
+  ];
+
+  var startScreen = document.getElementById('start-screen');
+  var gameScreen = document.getElementById('game-screen');
+  var resultScreen = document.getElementById('result-screen');
+
+  var startBtn = document.getElementById('start-btn');
+  var restartBtn = document.getElementById('restart-btn');
+  var retryBtn = document.getElementById('retry-btn');
+  var homeBtn = document.getElementById('home-btn');
+
+  var termCountEl = document.getElementById('term-count');
+  var timeValue = document.getElementById('time-value');
+  var timeBar = document.getElementById('time-bar');
+  var correctValue = document.getElementById('correct-value');
+  var accuracyValue = document.getElementById('accuracy-value');
+  var wpmValue = document.getElementById('wpm-value');
+  var scoreValue = document.getElementById('score-value');
+
+  var termPanel = document.getElementById('term-panel');
+  var termMeta = document.getElementById('term-meta');
+  var termMemo = document.getElementById('term-memo');
+  var targetEl = document.getElementById('target');
+  var inputEl = document.getElementById('type-input');
+
+  var resultCorrect = document.getElementById('result-correct');
+  var resultAccuracy = document.getElementById('result-accuracy');
+  var resultWpm = document.getElementById('result-wpm');
+  var resultScore = document.getElementById('result-score');
+  var rankLetter = document.getElementById('rank-letter');
+  var rankDesc = document.getElementById('rank-desc');
+
+  termCountEl.textContent = String(TERMS.length);
+
+  var state = {
+    playing: false,
+    current: null,
+    index: 0,
+    missIndex: -1,
+    correctChars: 0,
+    totalKeys: 0,
+    correctTerms: 0,
+    score: 0,
+    startTime: 0,
+    endAt: 0
+  };
+
+  var deck = [];
+  var lastText = '';
+  var timerId = null;
+
+  function showScreen(name) {
+    startScreen.hidden = name !== 'start';
+    gameScreen.hidden = name !== 'game';
+    resultScreen.hidden = name !== 'result';
+  }
+
+  function shuffledDeck() {
+    var list = TERMS.slice();
+    for (var i = list.length - 1; i > 0; i -= 1) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+    if (list.length > 1 && list[list.length - 1].text === lastText) {
+      var swapIndex = 0;
+      var tmpTerm = list[swapIndex];
+      list[swapIndex] = list[list.length - 1];
+      list[list.length - 1] = tmpTerm;
+    }
+    return list;
+  }
+
+  function nextTerm() {
+    if (deck.length === 0) {
+      deck = shuffledDeck();
+    }
+    var term = deck.pop();
+    lastText = term.text;
+    return term;
+  }
+
+  function accuracyPercent() {
+    if (state.totalKeys === 0) {
+      return 100;
+    }
+    return (state.correctChars / state.totalKeys) * 100;
+  }
+
+  function currentWpm(now) {
+    var elapsedMs = Math.min(GAME_SECONDS * 1000, Math.max(0, now - state.startTime));
+    if (elapsedMs < 1000) {
+      return 0;
+    }
+    return Math.round((state.correctChars / 5) / (elapsedMs / 60000));
+  }
+
+  function updateStats() {
+    correctValue.textContent = String(state.correctTerms);
+    accuracyValue.textContent = String(Math.round(accuracyPercent()));
+    wpmValue.textContent = String(currentWpm(performance.now()));
+    scoreValue.textContent = String(state.score);
+  }
+
+  function updateTimer(remainingMs) {
+    var clamped = Math.max(0, Math.min(GAME_SECONDS * 1000, remainingMs));
+    timeValue.textContent = String(Math.ceil(clamped / 1000));
+    timeBar.style.transform = 'scaleX(' + (clamped / (GAME_SECONDS * 1000)) + ')';
+    gameScreen.classList.toggle('is-urgent', clamped <= 10000);
+  }
+
+  function renderTarget() {
+    targetEl.textContent = '';
+    if (!state.current) {
+      return;
+    }
+    var text = state.current.text;
+    var fragment = document.createDocumentFragment();
+    for (var i = 0; i < text.length; i += 1) {
+      var ch = text.charAt(i);
+      var span = document.createElement('span');
+      span.className = 'char';
+      if (ch === ' ') {
+        span.classList.add('space');
+        span.textContent = '';
+      } else {
+        span.textContent = ch;
+      }
+      if (i < state.index) {
+        span.classList.add('done');
+      } else if (i === state.index) {
+        span.classList.add('current');
+        if (state.missIndex === i) {
+          span.classList.add('miss');
+        }
+      }
+      fragment.appendChild(span);
+    }
+    targetEl.appendChild(fragment);
+  }
+
+  function loadNextTerm() {
+    state.current = nextTerm();
+    state.index = 0;
+    state.missIndex = -1;
+    termMeta.textContent = state.current.provider + ' / ' + state.current.category;
+    termMemo.textContent = state.current.memo;
+    renderTarget();
+  }
+
+  function handleChar(ch) {
+    if (!state.playing || !state.current) {
+      return;
+    }
+    if (ch === '\n' || ch === '\r') {
+      return;
+    }
+    var target = state.current.text;
+    if (state.index >= target.length) {
+      return;
+    }
+    var expected = target.charAt(state.index);
+    state.totalKeys += 1;
+    if (ch.toLowerCase() === expected.toLowerCase()) {
+      state.correctChars += 1;
+      state.index += 1;
+      state.missIndex = -1;
+      if (state.index >= target.length) {
+        state.correctTerms += 1;
+        state.score += 100 + target.length * 10;
+        updateStats();
+        loadNextTerm();
+      } else {
+        renderTarget();
+        updateStats();
+      }
+    } else {
+      state.missIndex = state.index;
+      renderTarget();
+      updateStats();
+    }
+  }
+
+  function getRank(score, accuracy, terms) {
+    if (terms > 0 && score >= 4000 && accuracy >= 95) {
+      return { letter: 'S', desc: '正確さとスピードが高い水準です。' };
+    }
+    if (terms > 0 && score >= 2400 && accuracy >= 90) {
+      return { letter: 'A', desc: '安定して入力できています。' };
+    }
+    if (terms > 0 && score >= 1000) {
+      return { letter: 'B', desc: '基礎は身についています。' };
+    }
+    return { letter: 'C', desc: 'まずは正確さを意識して入力してみましょう。' };
+  }
+
+  function tick() {
+    if (!state.playing) {
+      return;
+    }
+    var now = performance.now();
+    var remaining = state.endAt - now;
+    if (remaining <= 0) {
+      updateTimer(0);
+      finishGame();
+      return;
+    }
+    updateTimer(remaining);
+    wpmValue.textContent = String(currentWpm(now));
+  }
+
+  function finishGame() {
+    if (!state.playing) {
+      return;
+    }
+    state.playing = false;
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+    var elapsedMs = Math.max(1000, Math.min(GAME_SECONDS * 1000, performance.now() - state.startTime));
+    var accuracy = state.totalKeys === 0 ? 0 : (state.correctChars / state.totalKeys) * 100;
+    var wpm = Math.round((state.correctChars / 5) / (elapsedMs / 60000));
+    var rank = getRank(state.score, accuracy, state.correctTerms);
+
+    resultCorrect.textContent = String(state.correctTerms);
+    resultAccuracy.textContent = String(Math.round(accuracy));
+    resultWpm.textContent = String(wpm);
+    resultScore.textContent = String(state.score);
+    rankLetter.textContent = rank.letter;
+    rankDesc.textContent = rank.desc;
+
+    inputEl.blur();
+    showScreen('result');
+  }
+
+  function startGame() {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+    deck = [];
+    lastText = '';
+    state.playing = true;
+    state.current = null;
+    state.index = 0;
+    state.missIndex = -1;
+    state.correctChars = 0;
+    state.totalKeys = 0;
+    state.correctTerms = 0;
+    state.score = 0;
+
+    var now = performance.now();
+    state.startTime = now;
+    state.endAt = now + GAME_SECONDS * 1000;
+
+    inputEl.value = '';
+    gameScreen.classList.remove('is-urgent');
+    showScreen('game');
+    updateStats();
+    updateTimer(GAME_SECONDS * 1000);
+    loadNextTerm();
+    inputEl.focus({ preventScroll: true });
+    timerId = window.setInterval(tick, 100);
+  }
+
+  inputEl.addEventListener('input', function () {
+    var value = inputEl.value;
+    inputEl.value = '';
+    if (!state.playing || value.length === 0) {
+      return;
+    }
+    for (var i = 0; i < value.length; i += 1) {
+      if (!state.playing) {
+        break;
+      }
+      handleChar(value.charAt(i));
+    }
+  });
+
+  termPanel.addEventListener('click', function () {
+    if (state.playing) {
+      inputEl.focus({ preventScroll: true });
+    }
+  });
+
+  startBtn.addEventListener('click', startGame);
+  restartBtn.addEventListener('click', startGame);
+  retryBtn.addEventListener('click', startGame);
+  homeBtn.addEventListener('click', function () {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+    state.playing = false;
+    inputEl.blur();
+    showScreen('start');
+  });
+})();
+</script>
+</body>
+</html>
